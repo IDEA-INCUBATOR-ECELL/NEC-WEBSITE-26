@@ -1,0 +1,230 @@
+.Text_homeHeadline__TbO2W {
+    font-family: ABC Monument Grotesk, sans-serif;
+    font-size: 1.9444444444vw;
+    font-size: max(1.5rem, 1.9444444444vw);
+    font-weight: 400;
+    line-height: 1.29;
+    letter-spacing: -.02em
+}
+
+@media(min-width:1000px) {
+    .Text_homeHeadline__TbO2W {
+        line-height: 1.38
+    }
+}
+
+.Text_cubeDetailHeadline__AbPIh {
+    font-family: ABC Monument Grotesk, sans-serif;
+    transform: translateX(-.1px);
+    font-size: 34.6px;
+    font-weight: 400;
+    line-height: 1.38;
+    letter-spacing: -.015em
+}
+
+.Text_bodyCopy__p6Xhs {
+    font-size: 16.5px
+}
+
+.Text_additionalInfoTitle__uL4ci,
+.Text_bodyCopy__p6Xhs {
+    font-family: ABC Monument Grotesk, sans-serif;
+    font-weight: 400;
+    line-height: 22px;
+    letter-spacing: 0
+}
+
+.Text_additionalInfoTitle__uL4ci {
+    font-size: 17px;
+    transform: translateY(.4px)
+}
+
+.Text_techDetail__y56dw {
+    font-family: ABC Monument Grotesk Mono, monospace;
+    font-size: .6944444444vw;
+    font-size: max(.625rem, .6944444444vw)
+}
+
+.Text_panelLeftHeader__f7RLF,
+.Text_techDetail__y56dw {
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: -.02em;
+    text-transform: uppercase
+}
+
+.Text_panelLeftHeader__f7RLF {
+    font-family: ABC Monument Grotesk, sans-serif;
+    font-size: 10.8px !important
+}
+
+.Icon_icon__Q2_q3 {
+    display: inline-flex
+}
+
+.Icon_icon__Q2_q3 svg {
+    height: .5555555556vw;
+    height: max(.5rem, .5555555556vw)
+}
+
+.SiteLoader_siteLoader___3iBQ {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    background-color: var(--color-black);
+    --g: 0.3472222222vw;
+    --g: max(0.3125rem, 0.3472222222vw);
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.loaded .SiteLoader_siteLoader___3iBQ {
+    opacity: 0;
+    visibility: hidden;
+    transition: .1s
+}
+
+@keyframes SiteLoader_fade__vSxbn {
+    0%,
+    to {
+        opacity: 1
+    }
+    50% {
+        opacity: .3
+    }
+}
+
+.SiteLoader_progress__hwDxX {
+    position: absolute;
+    bottom: var(--indent);
+    right: var(--indent)
+}
+
+.SiteLoader_progress__hwDxX .SiteLoader_progressLabel__AN7DO {
+    line-height: .8
+}
+
+.ready .SiteLoader_progress__hwDxX {
+    animation: SiteLoader_fade__vSxbn 1s var(--ease-quad-out) infinite
+}
+
+@keyframes SiteLoader_stroke___ub46 {
+    0% {
+        opacity: 0;
+        stroke-dashoffset: 200
+    }
+    10% {
+        opacity: 1
+    }
+    70% {
+        stroke-dashoffset: 0;
+        opacity: 1
+    }
+    to {
+        opacity: 0;
+        stroke-dashoffset: 0
+    }
+}
+
+@keyframes SiteLoader_done__JC1cj {
+    0% {
+        opacity: 0;
+        stroke-dashoffset: 200
+    }
+    to {
+        opacity: 1;
+        stroke-dashoffset: 0
+    }
+}
+
+.SiteLoader_loaderIconWrapper__QJ9_N {
+    width: 4rem;
+    width: max(7.9861111111vw, 4rem)
+}
+
+.SiteLoader_loaderIcon__HUZwy {
+    width: 100%;
+    height: 100%;
+    stroke-dashoffset: 200;
+    stroke-dasharray: 200;
+    opacity: 0;
+    animation: SiteLoader_stroke___ub46 1.4s var(--ease-quad-out) infinite
+}
+
+.SiteLoader_loaderIcon__HUZwy.done {
+    animation: SiteLoader_done__JC1cj 1s forwards
+}
+
+@keyframes SiteLoader_fadeIn__2_uvj {
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes SiteLoader_crossfade__jDina {
+    0%,
+    to {
+        opacity: 0
+    }
+    50% {
+        opacity: .5
+    }
+}
+
+.SiteLoader_square__UkCrL {
+    opacity: 0;
+    animation: SiteLoader_fadeIn__2_uvj .4s .2s forwards
+}
+
+.SiteLoader_plus__XfrWz {
+    opacity: 0;
+    animation: SiteLoader_crossfade__jDina .6s .3s infinite
+}
+
+.SiteLoader_dashes__QnQSU {
+    opacity: 0;
+    animation: SiteLoader_fadeIn__2_uvj 1s .3s forwards
+}
+
+.SiteLoader_tag__wWqiq {
+    opacity: 0;
+    animation: SiteLoader_fadeIn__2_uvj .4s .3s forwards
+}
+
+.SiteLoader_part__f7TnG {
+    display: flex;
+    align-items: center;
+    gap: var(--g)
+}
+
+.SiteLoader_topLeft__1Dpv1 {
+    position: absolute;
+    top: var(--indent);
+    left: var(--indent)
+}
+
+.SiteLoader_topRight__gCIed {
+    position: absolute;
+    top: var(--indent);
+    right: var(--indent)
+}
+
+.SiteLoader_topRight__gCIed [data-icon]:last-child {
+    position: absolute;
+    top: calc(100% + var(--g));
+    right: 0
+}
+
+.SiteLoader_bottomLeft__K9QYR {
+    position: absolute;
+    bottom: var(--indent);
+    left: var(--indent);
+    flex-direction: row-reverse
+}
+
+.SiteLoader_bottomLeft__K9QYR [data-icon]:last-child {
+    position: absolute;
+    bottom: calc(100% + var(--g));
+    left: 0
+}

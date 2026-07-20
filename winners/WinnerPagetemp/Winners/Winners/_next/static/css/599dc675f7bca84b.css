@@ -1,0 +1,277 @@
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-repeat: no-repeat;
+    box-sizing: inherit
+}
+
+html {
+    -ms-text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+    box-sizing: border-box;
+    scroll-behavior: auto
+}
+
+body {
+    font-size: 16px;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    font-size: 1em;
+    font-weight: 400
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    display: inline-block;
+    background-color: transparent
+}
+
+ol,
+ul {
+    list-style: none
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    overflow: visible;
+    border: 0;
+    outline: 0;
+    font: inherit;
+    -webkit-font-smoothing: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background: none;
+    vertical-align: top
+}
+
+option {
+    background-color: inherit
+}
+
+a:active,
+button:active {
+    color: inherit
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:active,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:hover {
+    -webkit-transition: "color 9999s ease-out, background-color 9999s ease-out";
+    -webkit-transition-delay: 9999s
+}
+
+textarea {
+    resize: none
+}
+
+button,
+input[type=button] {
+    cursor: pointer
+}
+
+button[disabled],
+html input[disabled] {
+    cursor: default
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-style: none
+}
+
+table {
+    border-collapse: collapse
+}
+
+@font-face {
+    font-family: ABC Monument Grotesk;
+    src: url(/_next/static/media/ABCMonumentGrotesk-Regular.29de9e5d.woff2) format("woff2"), url(/_next/static/media/ABCMonumentGrotesk-Regular.42b37eb1.woff) format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap
+}
+
+@font-face {
+    font-family: ABC Monument Grotesk Mono;
+    src: url(/_next/static/media/ABCMonumentGroteskMono-Regular.c94f0db9.woff2) format("woff2"), url(/_next/static/media/ABCMonumentGroteskMono-Regular.ba34f86c.woff) format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap
+}
+
+:root {
+    --ease-cubic: cubic-bezier(0.66, 0, 0.34, 1);
+    --ease-cubic-in: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+    --ease-cubic-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+    --ease-cubic-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+    --ease-circ-in: cubic-bezier(0.6, 0.04, 0.98, 0.335);
+    --ease-circ-out: cubic-bezier(0.075, 0.82, 0.165, 1);
+    --ease-circ-in-out: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+    --ease-expo-in: cubic-bezier(0.95, 0.05, 0.795, 0.035);
+    --ease-expo-out: cubic-bezier(0.19, 1, 0.22, 1);
+    --ease-expo-in-out: cubic-bezier(1, 0, 0, 1);
+    --ease-quad-in: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+    --ease-quad-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ease-quad-in-out: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+    --ease-quart-in: cubic-bezier(0.895, 0.03, 0.685, 0.22);
+    --ease-quart-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+    --ease-quart-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-quint-in: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+    --ease-quint-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-quint-in-out: cubic-bezier(0.86, 0, 0.07, 1);
+    --ease-sine-in: cubic-bezier(0.47, 0, 0.745, 0.715);
+    --ease-sine-out: cubic-bezier(0.39, 0.575, 0.565, 1);
+    --ease-sine-in-out: cubic-bezier(0.445, 0.05, 0.55, 0.95);
+    --ease-back-in: cubic-bezier(0.6, -0.28, 0.735, 0.045);
+    --ease-back-out: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --ease-back-in-out: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --ease-back-out-more: cubic-bezier(0.56, 0.91, 0.465, 1.65);
+    --vw: 1vw;
+    --vh: 1vh;
+    --gutters: 7;
+    --cols: 6;
+    --indent: 1.3888888889vw;
+    --indent: max(1.25rem, 1.3888888889vw);
+    --col: calc((100vw - var(--indent) * var(--gutters)) / var(--cols));
+    --breakpoint-medium: 700px;
+    --breakpoint-desktop: 1000px;
+    --breakpoint-large: 1400px;
+    --color-white: #fff;
+    --color-white--rgb: 255, 255, 255;
+    --color-black: #000;
+    --color-black--rgb: 0, 0, 0;
+    --color-dark-grey: #2f2f2f;
+    --color-dark-grey--rgb: 47, 47, 47;
+    --color-grey: #969696;
+    --color-grey--rgb: 150, 150, 150;
+    --color-green-lending-protocol: #5bf1b0;
+    --color-green-lending-protocol--rgb: 91, 241, 176;
+    --color-blue-liquid-staking: #1779f9;
+    --color-blue-liquid-staking--rgb: 23, 121, 249;
+    --color-blue: #0081ff;
+    --color-blue--rgb: 0, 129, 255;
+    --color-red-tao-bridge: #e3473e;
+    --color-red-tao-bridge--rgb: 227, 71, 62;
+    --color-green-soul: #71e975;
+    --color-green-soul--rgb: 113, 233, 117;
+    --color-light-blue-ush-stablecoin: #72afff;
+    --color-light-blue-ush-stablecoin--rgb: 114, 175, 255;
+    --color-booster: #e04040;
+    --color-booster--rgb: 224, 64, 64;
+    --color-orange: #f7931a;
+    --color-orange--rgb: 247, 147, 26;
+    --gradient-lending-protocol: linear-gradient(155.65deg, #6cf1b0 7.65%, #16d0f9 112.15%);
+    --gradient-liquid-staking: linear-gradient(155.65deg, #6c79f9 7.65%, #16d0f9 112.15%);
+    --gradient-tao-bridge: linear-gradient(180deg, #f37b6a 4.79%, #df0d00 102.08%);
+    --gradient-soul: linear-gradient(180deg, #71e975, #14ac1a);
+    --gradient-ush-stablecoin: linear-gradient(155.65deg, #72cfff 7.65%, #168cf9 112.15%);
+    --gradient-detail-stroke: linear-gradient(142.91deg, #a3b2ff 10.13%, rgba(122, 255, 207, .45) 60.6%, rgba(188, 122, 255, 0) 102.97%)
+}
+
+@media(min-width:1000px) {
+    :root {
+        --gutters: 13;
+        --cols: 12
+    }
+}
+
+body,
+html {
+    height: 100%
+}
+
+@media(min-width:700px) {
+    body,
+    html {
+        overflow: hidden
+    }
+}
+
+@media(orientation:landscape) {
+    body,
+    html {
+        overflow: hidden
+    }
+}
+
+body {
+    font-family: ABC Monument Grotesk, sans-serif;
+    color: var(--color-white);
+    background-color: var(--color-black)
+}
+
+* {
+    outline: none;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0)
+}
+
+.Logo_logo__QBNah {
+    width: 3.8194444444vw;
+    width: max(3.4375rem, 3.8194444444vw);
+    transform: translate(-1px, -1px);
+    height: 100%;
+    transform: translateX(-1px) translateY(-1px) !important;
+    width: 58px !important
+}
+
+.Navigation_navigation__JTBXP {
+    position: absolute;
+    top: var(--indent);
+    left: var(--indent);
+    z-index: 1
+}
+
+.Layout_pageWrapper__7SEgk {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh
+}
+
+.Guide_guide__EfOst {
+    position: fixed;
+    inset: 0 var(--indent);
+    display: flex;
+    align-items: center;
+    gap: var(--indent);
+    pointer-events: none;
+    z-index: 3
+}
+
+.Guide_col__78og3 {
+    height: 100%;
+    background-color: red;
+    opacity: .1;
+    flex: 1 1 12.5%
+}
+
+@media(max-width:999px) {
+    .Guide_col__78og3:nth-child(10),
+    .Guide_col__78og3:nth-child(11),
+    .Guide_col__78og3:nth-child(12),
+    .Guide_col__78og3:nth-child(5),
+    .Guide_col__78og3:nth-child(6),
+    .Guide_col__78og3:nth-child(7),
+    .Guide_col__78og3:nth-child(8),
+    .Guide_col__78og3:nth-child(9) {
+        display: none
+    }
+}

@@ -1,0 +1,1 @@
+chrome-extension://oodgeokclkgibmnnhegmdgcmaekblhof/parsers/tokenReducer.js
