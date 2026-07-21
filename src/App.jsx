@@ -1,5 +1,5 @@
 import { useState, useCallback, Suspense } from 'react';
-import Preloader from './components/Preloader';
+import SequenceLoader from './components/SequenceLoader';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
@@ -10,7 +10,9 @@ import Footer from './components/Footer';
 import WaterLayer from './components/WaterLayer';
 
 /*  Page order follows the flow a first-time visitor needs:
-    what the event is → who backs the club → who's going → who built it.  */
+    what the event is → who's going → who backs them → who built it.
+    About and the roster are hand-off tiles to their own pages; the mentors
+    sit below the delegation so the members come before the faculty.  */
 function Site() {
   const [ready, setReady] = useState(false);
   const handleComplete = useCallback(() => setReady(true), []);
@@ -22,7 +24,7 @@ function Site() {
 
       {!ready && (
         <Suspense fallback={null}>
-          <Preloader onComplete={handleComplete} />
+          <SequenceLoader onComplete={handleComplete} />
         </Suspense>
       )}
 
@@ -33,8 +35,8 @@ function Site() {
           <main>
             <HeroSection />
             <AboutSection />
-            <MentorsSection />
             <DelegationSection />
+            <MentorsSection />
             <ShapersSection />
           </main>
 

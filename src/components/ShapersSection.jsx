@@ -1,5 +1,6 @@
 import { SHAPERS } from '../data/site';
 import { useReveal } from './useReveal';
+import StickyStack from './StickyStack';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    THE SHAPERS
@@ -17,7 +18,7 @@ export default function ShapersSection() {
       ref={revealRef}
       style={{
         position: 'relative',
-        padding: 'clamp(80px, 11vw, 150px) clamp(20px, 6vw, 80px)',
+        padding: '0 clamp(20px, 6vw, 80px)',
       }}
     >
       {/* Soft radial lift so this closing section feels like a destination */}
@@ -33,45 +34,35 @@ export default function ShapersSection() {
       />
 
       <div style={{ position: 'relative', maxWidth: 1240, margin: '0 auto' }}>
-        {/* ── Header ── */}
-        <div style={{ maxWidth: 700, marginBottom: 'clamp(40px, 6vw, 68px)' }}>
-          <div className="eyebrow reveal" data-reveal-index="0">
-            The Shapers
-          </div>
+        {/* Heading is pinned with the deck so the frame stays full throughout */}
+        <StickyStack
+          header={
+            <>
+              <div className="eyebrow">The Shapers</div>
 
-          <h2
-            className="reveal"
-            data-reveal-index="1"
-            style={{ marginTop: 16, fontSize: 'clamp(2.1rem, 5.4vw, 3.7rem)', fontWeight: 600 }}
-          >
-            Who <span className="gradient-text">built this</span>
-          </h2>
+              <h2
+                style={{ marginTop: 16, fontSize: 'clamp(2rem, 4.6vw, 3.2rem)', fontWeight: 600 }}
+              >
+                Who <span className="gradient-text">built this</span>
+              </h2>
 
-          <p
-            className="reveal"
-            data-reveal-index="2"
-            style={{ marginTop: 22, fontSize: '1.02rem', color: 'var(--text-2)', lineHeight: 1.75 }}
-          >
-            Before there was a delegation, there was a club to run and a campaign to make
-            happen. These four hold Idea Incubator together and drove NEC 2026 at MGIT.
-          </p>
-        </div>
-
-        {/* ── Cards ── */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(268px, 1fr))',
-            gap: 'clamp(18px, 2.2vw, 26px)',
-          }}
+              <p
+                style={{
+                  marginTop: 18,
+                  fontSize: '1rem',
+                  color: 'var(--text-2)',
+                  lineHeight: 1.7,
+                }}
+              >
+                Before there was a delegation, there was a club to run and a campaign to
+                make happen. These four hold Idea Incubator together and drove NEC 2026 at
+                MGIT.
+              </p>
+            </>
+          }
         >
-          {SHAPERS.map((s, i) => (
-            <article
-              key={s.id}
-              className="person-card reveal"
-              data-reveal-index={i}
-              style={{ '--accent': s.accent }}
-            >
+          {SHAPERS.map((s) => (
+            <article key={s.id} className="stack-card" style={{ '--accent': s.accent }}>
               <div className="monogram" aria-hidden="true">
                 {s.initials}
               </div>
@@ -99,7 +90,7 @@ export default function ShapersSection() {
               </p>
             </article>
           ))}
-        </div>
+        </StickyStack>
       </div>
     </section>
   );
