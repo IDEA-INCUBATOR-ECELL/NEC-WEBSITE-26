@@ -1,28 +1,15 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
+import { ABOUT_ENTITIES } from '../data/site';
+import StickyStack from './StickyStack';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ABOUT — IDEA INCUBATOR MGIT
-   Race Circuit gallery: position:fixed panel driven by a tall scroll zone.
-   No position:sticky — guaranteed to work regardless of parent overflow.
+   Two halves, in order:
+     1. the four bodies behind NEC 2026, as a stacking deck (copy from
+        data/site.js, verbatim as supplied)
+     2. the race circuit event gallery, unchanged — a position:fixed panel
+        driven by a tall scroll zone, so it works regardless of parent overflow
    ═══════════════════════════════════════════════════════════════════════════ */
-
-const BEATS = [
-  {
-    id: 'mission', num: '01', heading: 'Why We Exist', tag: 'Vision',
-    accent: 'var(--peri)',
-    body: 'Idea Incubator MGIT was founded to bridge the gap between classroom learning and real-world innovation. We cultivate an entrepreneurial culture — through workshops, ideathons, and industry partnerships — so students leave with more than a degree: they leave with an edge.',
-  },
-  {
-    id: 'activities', num: '02', heading: 'What We Do', tag: 'Activities',
-    accent: 'var(--mint)',
-    body: 'We run Ideathons, design-thinking sprints, Shark Tank MGIT pitch nights, e-sports tournaments, and "Synergy" — our bi-annual student magazine. Every activity is built around one idea: give students the room to build, fail fast, and ship something real.',
-  },
-  {
-    id: 'community', num: '03', heading: 'The Community', tag: 'Community',
-    accent: 'var(--violet)',
-    body: "Over 200 students across all branches are part of Idea Incubator. The club operates under MGIT's Institution's Innovation Council (MoE recognised) and partners directly with E-Cell IIT Bombay — giving members access to one of India's premier startup networks.",
-  },
-];
 
 const EVENTS = [
   { image: '/images/hack4sdg.png',    title: 'Ideathon Hack4SDG',   category: 'Hackathon',   accent: '#7fd4f5', description: 'A 24-hour hackathon building solutions for the UN SDGs. 40+ teams, real prototypes, real impact.' },
@@ -73,40 +60,6 @@ const CHECKPOINTS = [
   { t: 0.73, x: 368, y: 410, side: 'left',   event: 4 },
   { t: 0.90, x: 143, y: 460, side: 'bottom', event: 5 },
 ];
-
-/* ── one-shot reveal ── */
-function useReveal(threshold = 0.12) {
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setVisible(true); }, { threshold });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [threshold]);
-  return { ref, visible };
-}
-
-function BeatCard({ beat, index }) {
-  const { ref, visible } = useReveal(0.1);
-  return (
-    <div
-      ref={ref}
-      className="ab-beat-card"
-      data-in={visible}
-      style={{ '--beat-accent': beat.accent, transitionDelay: `${index * 80}ms` }}
-    >
-      <div className="ab-beat-top">
-        <span className="ab-beat-num font-mono">{beat.num}</span>
-        <span className="ab-beat-tag" style={{ color: beat.accent }}>{beat.tag}</span>
-      </div>
-      <div className="ab-beat-rule" style={{ background: beat.accent }} />
-      <h2 className="ab-beat-heading">{beat.heading}</h2>
-      <p className="ab-beat-body">{beat.body}</p>
-    </div>
-  );
-}
 
 /* ══════════════════════════════════════════════════════════
    RACE CIRCUIT — fixed-panel approach, immune to sticky bugs
@@ -430,22 +383,82 @@ function RaceCircuit() {
 export default function AboutClub() {
   return (
     <>
-      {/* ── Intro beats ── */}
+      {/* ── The four bodies behind NEC 2026, as a stacking deck ── */}
       <section id="about" aria-label="About Idea Incubator MGIT" style={{ position: 'relative' }}>
-        <div className="ab-inner">
-          <div className="ab-page-header">
-            <div className="ab-eyebrow-chip">Idea Incubator · MGIT</div>
-            <h1 className="ab-title">
-              About <span className="gradient-text">the Club</span>
-            </h1>
-            <p className="ab-subtitle">
-              A student-run entrepreneurship body at Mahatma Gandhi Institute of Technology,
-              building the next generation of Indian founders — one idea at a time.
-            </p>
-          </div>
-          <div className="ab-beats-grid">
-            {BEATS.map((beat, i) => <BeatCard key={beat.id} beat={beat} index={i} />)}
-          </div>
+        <div className="ab-inner" style={{ paddingBlock: 0 }}>
+          <StickyStack
+            maxWidth={900}
+            header={
+              <>
+                <div className="eyebrow">About</div>
+                <h1
+                  style={{
+                    marginTop: 16,
+                    fontSize: 'clamp(2rem, 4.6vw, 3.2rem)',
+                    fontWeight: 600,
+                    letterSpacing: '-0.03em',
+                    lineHeight: 1.05,
+                  }}
+                >
+                  The four bodies <span className="gradient-text">behind NEC 2026</span>
+                </h1>
+                <p
+                  style={{
+                    marginTop: 18,
+                    fontSize: '1rem',
+                    color: 'var(--text-2)',
+                    lineHeight: 1.7,
+                  }}
+                >
+                  The competition, the host, the council it runs under, and the club
+                  sending twenty-five people to Powai.
+                </p>
+              </>
+            }
+          >
+            {ABOUT_ENTITIES.map((e) => (
+              <article
+                key={e.id}
+                className="stack-card about-card"
+                style={{ '--accent': e.accent }}
+              >
+                <span
+                  className="font-mono"
+                  style={{
+                    fontSize: '0.63rem',
+                    letterSpacing: '0.18em',
+                    textTransform: 'uppercase',
+                    color: e.accent,
+                  }}
+                >
+                  {e.kicker}
+                </span>
+
+                <h2
+                  style={{
+                    fontSize: 'clamp(1.35rem, 2.6vw, 1.85rem)',
+                    fontWeight: 600,
+                    lineHeight: 1.2,
+                    letterSpacing: '-0.02em',
+                  }}
+                >
+                  {e.title}
+                </h2>
+
+                <p style={{ color: e.accent, fontSize: '0.9rem', lineHeight: 1.5 }}>{e.lede}</p>
+
+                <hr className="hairline" />
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {e.body.map((para, i) => (
+                    <p key={i} className="about-para">
+                      {para}
+                    </p>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </StickyStack>
         </div>
         <div className="ab-glow" aria-hidden="true" />
       </section>
@@ -471,45 +484,27 @@ export default function AboutClub() {
           max-width: 1200px; margin: 0 auto;
           padding: clamp(72px,10vw,128px) clamp(20px,5vw,72px) clamp(56px,8vw,96px);
         }
-        .ab-page-header { max-width: 780px; margin-bottom: clamp(52px,8vw,96px); }
         .ab-eyebrow-chip {
           display: inline-block; background: rgba(163,178,255,0.1);
           border: 1px solid rgba(163,178,255,0.2); color: var(--peri);
           font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
           padding: 6px 14px; border-radius: 50px; margin-bottom: 20px; font-family: var(--font-mono);
         }
-        .ab-title {
-          font-family: var(--font-display);
-          font-size: clamp(2.8rem,7vw,5rem); font-weight: 700;
-          letter-spacing: -0.04em; line-height: 1.05; margin: 0 0 24px;
-        }
-        .ab-subtitle { font-size: clamp(1rem,1.8vw,1.2rem); color: var(--text-2); line-height: 1.78; max-width: 620px; }
-        .ab-beats-grid {
-          display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
-          gap: clamp(18px,2.5vw,28px);
-        }
-        .ab-beat-card {
-          border-radius: 20px; border: 1px solid var(--glass-brd); background: var(--glass-bg);
-          backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
-          padding: clamp(24px,3vw,36px);
-          opacity: 0; transform: translateY(28px);
-          transition: opacity 0.8s var(--ease-expo), transform 0.8s var(--ease-expo);
-          transition-delay: var(--delay, 0ms);
-        }
-        .ab-beat-card[data-in='true'] { opacity: 1; transform: none; }
-        .ab-beat-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
-        .ab-beat-num { font-size:0.65rem; letter-spacing:0.2em; color:var(--text-3); }
-        .ab-beat-tag { font-size:0.65rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; font-family:var(--font-mono); }
-        .ab-beat-rule { height:2px; width:36px; border-radius:1px; margin-bottom:18px; opacity:0.8; }
-        .ab-beat-heading { font-family:var(--font-display); font-size:clamp(1.35rem,2.2vw,1.8rem); font-weight:700; letter-spacing:-0.03em; color:var(--text); margin:0 0 12px; line-height:1.2; }
-        .ab-beat-body { font-size:0.97rem; color:var(--text-2); line-height:1.78; margin:0; }
         .ab-glow {
           position:absolute; right:-150px; top:40%; transform:translateY(-50%);
           width:600px; height:600px; border-radius:50%; opacity:0.05; pointer-events:none;
           background:radial-gradient(circle, var(--peri) 0%, transparent 70%);
         }
-        @media (prefers-reduced-motion: reduce) {
-          .ab-beat-card { opacity:1; transform:none; transition:none; }
+
+        /* ── the four-bodies deck ── */
+        .about-card { gap: 11px; }
+        .about-para { color: var(--text-2); font-size: 0.92rem; line-height: 1.66; }
+        /* The Idea Incubator card runs to four paragraphs and E-Cell's second
+           one is long — the deck has to stay inside one screen, so the copy
+           tightens on shorter viewports rather than spilling out of the pin. */
+        @media (max-height: 900px) {
+          .about-para { font-size: 0.85rem; line-height: 1.55; }
+          .about-card { gap: 8px; }
         }
       `}</style>
     </>

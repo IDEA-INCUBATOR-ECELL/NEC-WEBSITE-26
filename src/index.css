@@ -466,6 +466,97 @@ h1, h2, h3, h4 {
   .stack-card p { font-size: 0.9rem !important; line-height: 1.6 !important; }
 }
 
+/* ═══ REDIRECT TILE ═══════════════════════════════════════════════════════
+   Stands in for a section and hands off to its own page. Shares the decks'
+   easing and lift so the whole page reads as one motion language.
+   ═════════════════════════════════════════════════════════════════════════ */
+.redirect-section {
+  position: relative;
+  padding: clamp(56px, 8vw, 104px) clamp(20px, 6vw, 80px);
+}
+
+.redirect-tile {
+  --accent: var(--peri);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(28px, 4vw, 62px);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(30px, 4.4vw, 58px);
+  border-radius: var(--r-2xl);
+  text-decoration: none;
+  color: inherit;
+  background: linear-gradient(180deg, rgba(24, 32, 52, 0.99), rgba(13, 18, 31, 0.99));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 34px 80px -28px rgba(0, 0, 0, 0.95);
+  overflow: hidden;
+
+  /* Opacity and transform are written inline by RedirectTile from scroll
+     position; only the hover affordances transition here. */
+  opacity: 0;
+  transform: translateY(46px) scale(0.97);
+  transition: border-color 0.4s var(--ease-soft), box-shadow 0.6s var(--ease-expo);
+  will-change: transform, opacity;
+}
+.redirect-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.85;
+}
+.redirect-tile:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 40px 90px -26px rgba(0, 0, 0, 0.95);
+}
+.redirect-tile:hover .redirect-cta { transform: translateY(-2px); }
+
+.redirect-title {
+  margin-top: 16px;
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.redirect-body {
+  margin-top: 18px;
+  max-width: 620px;
+  font-size: 1rem;
+  color: var(--text-2);
+  line-height: 1.75;
+}
+
+.redirect-cta {
+  margin-top: 30px;
+  transition: transform 0.5s var(--ease-expo);
+}
+
+.redirect-stats {
+  display: flex;
+  gap: clamp(22px, 3.4vw, 48px);
+  flex-shrink: 0;
+}
+.redirect-stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .redirect-tile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .redirect-stats { flex-wrap: wrap; }
+}
+
 /* Narrow viewports drop the pin — a deck needs room a phone hasn't got. */
 .stack[data-stacked='false'] {
   height: auto;

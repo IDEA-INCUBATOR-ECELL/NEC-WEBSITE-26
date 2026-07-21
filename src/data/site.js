@@ -15,12 +15,64 @@ export const EVENT = {
 
 /* ─── Navigation ─────────────────────────────────────────────────────────── */
 export const NAV_LINKS = [
-  { href: '#about', label: 'The Challenge' },
-  { href: '#mentors', label: 'Mentors' },
-  { href: '#delegation', label: 'Delegation' },
-  { href: '#shapers', label: 'Shapers' },
   { href: '/about.html', label: 'About', external: true },
+  { href: '#delegation', label: 'Delegation' },
+  { href: '#mentors', label: 'Mentors' },
+  { href: '#shapers', label: 'Shapers' },
   { href: '/timeline.html', label: 'Timeline', external: true },
+];
+
+/* ─── The four bodies behind NEC 2026, told on /about.html ───────────────────
+   Copy supplied verbatim by the club — do not paraphrase.
+   ─────────────────────────────────────────────────────────────────────────── */
+export const ABOUT_ENTITIES = [
+  {
+    id: 'nec',
+    kicker: 'The Competition',
+    title: 'What is NEC?',
+    lede: 'India’s largest student entrepreneurship challenge',
+    accent: 'var(--peri)',
+    body: [
+      'Entrepreneurship Cell is essential for any college because it develops students’ entrepreneurial spirit, which we believe is instrumental for our country to grow.',
+      'NEC is the platform that helps colleges build an actively functioning E-Cell.',
+      'It’s a 6 month-long competition where we guide students by giving them tasks that are essential for any Entrepreneurship cell to work smoothly.',
+    ],
+  },
+  {
+    id: 'ecell',
+    kicker: 'The Host',
+    title: 'E-Cell, IIT Bombay',
+    lede: 'Asia’s largest student-run entrepreneurship body',
+    accent: 'var(--mint)',
+    body: [
+      'The Entrepreneurship Cell (E-Cell) of IIT Bombay has been inspiring Entrepreneurs since 1998 and is Asia’s largest student-run entrepreneurship-promoting Non-Profit Organization as designated by Thomson Reuters.',
+      'The Entrepreneurship Cell, at IIT Bombay was founded in 1998 with the motto of ‘Creating Job Creators’. Currently, we are a team of 22 Managers, 2 Overall Coordinators, and many enthusiastic students studying at IITB, sharing a common mission. The team meets up in an 18x18x14 room, popularly known as the ‘E-Cell office’ inside the Students Activity Centre (SAC), where the strategy to uplift the flame of startups across the globe originates.',
+    ],
+  },
+  {
+    id: 'iic',
+    kicker: 'The Umbrella',
+    title: 'Institution’s Innovation Council',
+    lede: 'MGIT’s innovation and entrepreneurship platform',
+    accent: 'var(--violet)',
+    body: [
+      'The Institution’s Innovation Council (IIC) is a platform established by the Mahatma Gandhi Institute of Technology to promote innovation and entrepreneurship among faculty and students.',
+      'The IIC focuses to promote innovation, creativity, and entrepreneurship among students and faculty by building a strong innovation ecosystem and aims to nurture ideas into startups, build industry linkages, enhance innovation skills, support women innovators, and strengthen MGIT’s participation in national innovation activities.',
+    ],
+  },
+  {
+    id: 'ideaincubator',
+    kicker: 'The Club',
+    title: 'Idea Incubator, MGIT',
+    lede: 'Leadership in innovation and research amongst MGITans',
+    accent: 'var(--sky)',
+    body: [
+      'Idea Incubator MGIT, is a student club focused on fostering Leadership in innovation and research amongst MGITans. It was founded on 17th April 2019 by the Principal, MGIT as its de facto head.',
+      'The mission of the club is to work on NextGen Projects, collaborate with professionals and companies to enrich research skills, develop an entrepreneurial mindset with professional skills to stand out of the crowd as gems of MGIT and revered researchers of the nation at large.',
+      'The club conducts Ideathons, Design thinking contests to help students nurture ideas to develop cutting edge technology.',
+      'Shark Tank MGIT, an idea pitching session drawing inspiration from Shark Tank India was conducted during NIRVANA 2K22 where 4 start-up entrepreneurs judged ideas and provided incentives in the form of their wisdom and grants.',
+    ],
+  },
 ];
 
 /* ─── "The Challenge" explainer cards ────────────────────────────────────── */
