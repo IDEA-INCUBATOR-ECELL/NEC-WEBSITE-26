@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState, Suspense, lazy } from 'react';
 import { DEPARTMENTS, DELEGATES, EVENT } from './data/site';
+
 import { BrandLockup, IconClose, IconArrow } from './components/BrandLogo';
+import { DEPARTMENT_ICONS } from './components/DepartmentIcons';
 import WaterLayer from './components/WaterLayer';
 
 const WinnersScene = lazy(() => import('./components/WinnersScene'));
@@ -47,8 +49,11 @@ function TeamPanel({ dept, onClose }) {
         {dept && (
           <>
             <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-              <span style={{ fontSize: '2.4rem', lineHeight: 1 }} aria-hidden="true">
-                {dept.emoji}
+              <span style={{ fontSize: '2.4rem', lineHeight: 1, display: 'flex' }} aria-hidden="true">
+                {(() => {
+                  const Icon = DEPARTMENT_ICONS[dept.id];
+                  return Icon ? <Icon width="36" height="36" /> : dept.emoji;
+                })()}
               </span>
               <div className="eyebrow" style={{ color: dept.accent }}>
                 Team · {dept.members.length}{' '}
@@ -135,70 +140,82 @@ function WinnersBody() {
   const select = useCallback((dept) => {
     setSelected((cur) => (cur && dept && cur.id === dept.id ? null : dept));
   }, []);
+
   return (
     <>
-      {/* ── The cube field ── */}
-      <div
-        style={{
-          position: 'relative',
-          width: '100%',
-          height: 'clamp(420px, 60vh, 680px)',
-        }}
-      >
+      {/* ── The cube field, full bleed behind everything ── */}
+      <div style={{ position: 'fixed', inset: 0, zIndex: 0 }}>
         <Suspense fallback={null}>
           <WinnersScene selectedId={selected?.id ?? null} onSelect={select} />
         </Suspense>
+      </div>
 
-        <p
-          className="eyebrow"
-          aria-hidden="true"
+      {/* ── Title, clearing out of the way once a team is chosen ── */}
+      <div
+        className="winners-title"
+        data-hidden={Boolean(selected)}
+        style={{ position: 'fixed', zIndex: 2 }}
+      >
+        <div className="eyebrow">
+          {EVENT.name} · {EVENT.venue}
+        </div>
+
+        <h1
           style={{
-            position: 'absolute',
-            bottom: 24,
-            left: 0,
-            right: 0,
-            textAlign: 'center',
-            fontSize: '0.68rem',
-            letterSpacing: '0.22em',
-            color: 'var(--text-3)',
-            pointerEvents: 'none',
+            marginTop: 16,
+            fontSize: 'clamp(2.4rem, 6.6vw, 5rem)',
+            fontWeight: 700,
+            letterSpacing: '-0.04em',
+            lineHeight: 0.98,
           }}
         >
+          The <span className="gradient-text">Winners</span>
+        </h1>
+
+        <p
+          style={{
+            marginTop: 20,
+            maxWidth: 380,
+            fontSize: '0.98rem',
+            color: 'var(--text-2)',
+            lineHeight: 1.72,
+          }}
+        >
+          {DELEGATES.length} members of Idea Incubator, across seven teams, selected to
+          represent MGIT at the National Entrepreneurship Challenge 2026.
+        </p>
+
+        <p className="eyebrow" style={{ marginTop: 26, color: 'var(--text-3)' }}>
           Select a cube
         </p>
       </div>
 
-      {/* ── Keyboard-accessible equivalent of clicking a cube ── */}
-      <div style={{ padding: '0 clamp(20px, 6vw, 80px) clamp(70px, 9vw, 120px)' }}>
-        <div style={{ maxWidth: 1240, margin: '0 auto' }}>
-          <div className="eyebrow" style={{ marginBottom: 16 }}>
-            The seven teams
-          </div>
-
-          <div className="winners-legend">
-            {DEPARTMENTS.map((dept) => (
-              <button
-                key={dept.id}
-                type="button"
-                className="legend-chip"
-                data-active={selected?.id === dept.id}
-                style={{ '--accent': dept.accent }}
-                onClick={() => select(dept)}
-                aria-pressed={selected?.id === dept.id}
-              >
-                <span aria-hidden="true" style={{ fontSize: '1.1rem' }}>
-                  {dept.emoji}
-                </span>
-                <span style={{ minWidth: 0 }}>
-                  <span className="legend-title">{dept.title}</span>
-                  <span className="legend-count">
-                    {dept.members.length} {dept.members.length === 1 ? 'winner' : 'winners'}
-                  </span>
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
+      {/* ── Team rail: the keyboard-reachable equivalent of clicking a cube ── */}
+      <div className="winners-rail" data-hidden={Boolean(selected)}>
+        {DEPARTMENTS.map((dept) => (
+          <button
+            key={dept.id}
+            type="button"
+            className="legend-chip"
+            data-active={selected?.id === dept.id}
+            style={{ '--accent': dept.accent }}
+            onClick={() => select(dept)}
+            aria-pressed={selected?.id === dept.id}
+          >
+            <span aria-hidden="true" style={{ display: 'flex' }}>
+              {(() => {
+                const Icon = DEPARTMENT_ICONS[dept.id];
+                return Icon ? <Icon width="18" height="18" /> : dept.emoji;
+              })()}
+            </span>
+            <span style={{ minWidth: 0 }}>
+              <span className="legend-title">{dept.title}</span>
+              <span className="legend-count">
+                {dept.members.length} {dept.members.length === 1 ? 'winner' : 'winners'}
+              </span>
+            </span>
+          </button>
+        ))}
       </div>
 
       <TeamPanel dept={selected} onClose={close} />
@@ -207,24 +224,27 @@ function WinnersBody() {
 }
 
 function Page() {
+  // The cube field is the page — it fills the viewport and owns the whole
+  // frame, so the document itself must not scroll behind it.
+  useEffect(() => {
+    const { overflow } = document.body.style;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = overflow;
+    };
+  }, []);
+
   return (
     <>
-      {/* Same scroll-driven water caustics as the home page, behind everything */}
+      {/* Same water caustics as the home page, behind the transparent canvas */}
       <WaterLayer />
 
-      <div
-        style={{
-          position: 'relative',
-          zIndex: 1, // above the fixed water canvas
-          minHeight: '100vh',
-          display: 'flex',
-          flexDirection: 'column',
-        }}
-      >
+      <div style={{ position: 'relative', zIndex: 1, height: '100svh', overflow: 'hidden' }}>
       {/* ── Header ── */}
       <header
         style={{
-          position: 'sticky',
+          position: 'absolute',
+          insetInline: 0,
           top: 0,
           zIndex: 60,
           padding: '16px clamp(14px, 4vw, 34px)',
@@ -260,66 +280,18 @@ function Page() {
         </nav>
       </header>
 
-      {/* ── Title ── */}
-      <div
-        style={{
-          padding: 'clamp(40px, 7vw, 80px) clamp(20px, 6vw, 80px) clamp(20px, 3vw, 34px)',
-        }}
-      >
-        <div style={{ maxWidth: 1240, margin: '0 auto' }}>
-          <div className="eyebrow">{EVENT.name} · {EVENT.venue}</div>
-
-          <h1
-            style={{
-              marginTop: 16,
-              fontSize: 'clamp(2.6rem, 8vw, 5.4rem)',
-              fontWeight: 700,
-              letterSpacing: '-0.04em',
-              lineHeight: 0.98,
-            }}
-          >
-            The <span className="gradient-text">Winners</span>
-          </h1>
-
-          <p
-            style={{
-              marginTop: 22,
-              maxWidth: 560,
-              fontSize: '1.02rem',
-              color: 'var(--text-2)',
-              lineHeight: 1.75,
-            }}
-          >
-            {DELEGATES.length} members of Idea Incubator, across seven teams, selected to
-            represent MGIT at the National Entrepreneurship Challenge 2026.
-          </p>
-        </div>
-      </div>
-
-      <main style={{ flex: 1 }}>
+      <main>
         <WinnersBody />
       </main>
 
-      {/* ── Footer ── */}
-      <footer style={{ padding: '0 clamp(20px, 6vw, 80px) clamp(28px, 4vw, 44px)' }}>
-        <div style={{ maxWidth: 1240, margin: '0 auto' }}>
-          <hr className="hairline" style={{ marginBottom: 18 }} />
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '10px 24px',
-              justifyContent: 'space-between',
-            }}
-          >
-            <span className="eyebrow" style={{ fontSize: '0.58rem' }}>
-              © 2026 Idea Incubator · MGIT
-            </span>
-            <a href="/" className="eyebrow" style={{ fontSize: '0.58rem', textDecoration: 'none' }}>
-              ← NEC 2026 Challenge
-            </a>
-          </div>
-        </div>
+      {/* ── Footer, riding the bottom edge of the field ── */}
+      <footer className="winners-footer">
+        <span className="eyebrow" style={{ fontSize: '0.58rem' }}>
+          © 2026 Idea Incubator · MGIT
+        </span>
+        <a href="/" className="eyebrow" style={{ fontSize: '0.58rem', textDecoration: 'none' }}>
+          ← NEC 2026 Challenge
+        </a>
       </footer>
       </div>
     </>

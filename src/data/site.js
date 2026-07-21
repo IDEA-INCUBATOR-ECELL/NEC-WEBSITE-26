@@ -15,10 +15,10 @@ export const EVENT = {
 
 /* ─── Navigation ─────────────────────────────────────────────────────────── */
 export const NAV_LINKS = [
-  { href: '#about',    label: 'The Challenge' },
-  { href: '#mentors',  label: 'Mentors' },
+  { href: '#about', label: 'The Challenge' },
+  { href: '#mentors', label: 'Mentors' },
   { href: '#delegation', label: 'Delegation' },
-  { href: '#shapers',  label: 'Shapers' },
+  { href: '#shapers', label: 'Shapers' },
   { href: '/about.html', label: 'About', external: true },
   { href: '/timeline.html', label: 'Timeline', external: true },
 ];
@@ -110,7 +110,7 @@ export const SHAPERS = [
     accent: 'var(--peri)',
     initials: 'V',
     body:
-      'Runs the technical side of the club and built this site. As campus ambassador he is the direct line between MGIT and E-Cell IIT Bombay.', // TODO_VERIFY — draft copy
+      'Runs the technical side of the club. As campus ambassador he is the direct line between MGIT and E-Cell IIT Bombay.', // TODO_VERIFY — draft copy
   },
   {
     id: 'nivas',
@@ -181,20 +181,34 @@ export const DELEGATES = Array.from({ length: 25 }, (_, i) => {
      placeholder. Move people between `count`s once the real teams are known.
    ─────────────────────────────────────────────────────────────────────────── */
 const DEPARTMENT_SPEC = [
-  { id: 'tech', emoji: '💻', title: 'Technology & Development', accent: '#72afff', count: 5,
-    blurb: 'Builds what the club ships — this site included. Prototypes, tooling and anything that needs to actually run.' },
-  { id: 'marketing', emoji: '📢', title: 'Marketing & Community', accent: '#a3b2ff', count: 4,
-    blurb: 'Grows the room. Campus outreach, campaigns, and keeping the Idea Incubator community loud and active.' },
-  { id: 'design', emoji: '🎨', title: 'Design & Editors', accent: '#bc7aff', count: 4,
-    blurb: 'Sets how everything looks and reads — decks, posters, reels and the visual language of the club.' },
-  { id: 'events', emoji: '🎯', title: 'Events & Operations', accent: '#7affcf', count: 4,
-    blurb: 'Runs the logistics. Sessions, competitions, travel and the hundred details that make an event happen.' },
-  { id: 'pr', emoji: '🤝', title: 'PR & Sponsorship', accent: '#ffd65c', count: 3,
-    blurb: 'Handles partners, sponsors and the club’s relationships outside MGIT — including with E-Cell IIT Bombay.' },
-  { id: 'content', emoji: '📝', title: 'Content & Documentation', accent: '#7fd4f5', count: 3,
-    blurb: 'Writes it all down. Case studies, recaps, research notes and the record of what the club has done.' },
-  { id: 'finance', emoji: '💰', title: 'Finance & Administration', accent: '#5bf1b0', count: 2,
-    blurb: 'Keeps the books straight — budgets, reimbursements and the paperwork behind every trip and event.' },
+  {
+    id: 'tech', emoji: '💻', title: 'Technology & Development', accent: '#72afff', count: 5,
+    blurb: 'Builds what the club ships — this site included. Prototypes, tooling and anything that needs to actually run.'
+  },
+  {
+    id: 'marketing', emoji: '📢', title: 'Marketing & Community', accent: '#a3b2ff', count: 4,
+    blurb: 'Grows the room. Campus outreach, campaigns, and keeping the Idea Incubator community loud and active.'
+  },
+  {
+    id: 'design', emoji: '🎨', title: 'Design & Editors', accent: '#bc7aff', count: 4,
+    blurb: 'Sets how everything looks and reads — decks, posters, reels and the visual language of the club.'
+  },
+  {
+    id: 'events', emoji: '🎯', title: 'Events & Operations', accent: '#7affcf', count: 4,
+    blurb: 'Runs the logistics. Sessions, competitions, travel and the hundred details that make an event happen.'
+  },
+  {
+    id: 'pr', emoji: '🤝', title: 'PR & Sponsorship', accent: '#ffd65c', count: 3,
+    blurb: 'Handles partners, sponsors and the club’s relationships outside MGIT — including with E-Cell IIT Bombay.'
+  },
+  {
+    id: 'content', emoji: '📝', title: 'Content & Documentation', accent: '#7fd4f5', count: 3,
+    blurb: 'Writes it all down. Case studies, recaps, research notes and the record of what the club has done.'
+  },
+  {
+    id: 'finance', emoji: '💰', title: 'Finance & Administration', accent: '#5bf1b0', count: 2,
+    blurb: 'Keeps the books straight — budgets, reimbursements and the paperwork behind every trip and event.'
+  },
 ];
 
 let cursor = 0;

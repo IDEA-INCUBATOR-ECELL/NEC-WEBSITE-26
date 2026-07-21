@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MENTORS } from '../data/site';
 import { useReveal } from './useReveal';
+import StickyStack from './StickyStack';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    MENTORS & LEADERSHIP
@@ -42,50 +43,38 @@ export default function MentorsSection() {
       ref={revealRef}
       style={{
         position: 'relative',
-        padding: 'clamp(80px, 11vw, 150px) clamp(20px, 6vw, 80px)',
+        padding: '0 clamp(20px, 6vw, 80px)',
       }}
     >
       <div style={{ maxWidth: 1240, margin: '0 auto' }}>
-        {/* ── Header ── */}
-        <div style={{ maxWidth: 680, marginBottom: 'clamp(40px, 6vw, 68px)' }}>
-          <div className="eyebrow reveal" data-reveal-index="0">
-            Mentors &amp; Leadership
-          </div>
+        {/* Heading is pinned with the deck so the frame stays full throughout */}
+        <StickyStack
+          header={
+            <>
+              <div className="eyebrow">Mentors &amp; Leadership</div>
 
-          <h2
-            className="reveal"
-            data-reveal-index="1"
-            style={{ marginTop: 16, fontSize: 'clamp(2.1rem, 5.4vw, 3.7rem)', fontWeight: 600 }}
-          >
-            The people <span className="gradient-text">behind the club</span>
-          </h2>
+              <h2
+                style={{ marginTop: 16, fontSize: 'clamp(2rem, 4.6vw, 3.2rem)', fontWeight: 600 }}
+              >
+                The people <span className="gradient-text">behind the club</span>
+              </h2>
 
-          <p
-            className="reveal"
-            data-reveal-index="2"
-            style={{ marginTop: 22, fontSize: '1.02rem', color: 'var(--text-2)', lineHeight: 1.75 }}
-          >
-            Idea Incubator runs on student energy, but it stands on institutional support.
-            These three made the NEC 2026 delegation possible.
-          </p>
-        </div>
-
-        {/* ── Cards ── */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
-            gap: 'clamp(18px, 2.4vw, 28px)',
-            alignItems: 'stretch',
-          }}
+              <p
+                style={{
+                  marginTop: 18,
+                  fontSize: '1rem',
+                  color: 'var(--text-2)',
+                  lineHeight: 1.7,
+                }}
+              >
+                Idea Incubator runs on student energy, but it stands on institutional
+                support. These three made the NEC 2026 delegation possible.
+              </p>
+            </>
+          }
         >
-          {MENTORS.map((m, i) => (
-            <article
-              key={m.id}
-              className="person-card reveal"
-              data-reveal-index={i}
-              style={{ '--accent': m.accent }}
-            >
+          {MENTORS.map((m) => (
+            <article key={m.id} className="stack-card" style={{ '--accent': m.accent }}>
               {/* Photo + name header */}
               <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 16 }}>
                 <MentorPhoto mentor={m} />
@@ -139,7 +128,7 @@ export default function MentorsSection() {
               </div>
             </article>
           ))}
-        </div>
+        </StickyStack>
       </div>
 
       <style>{`

@@ -64,7 +64,12 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  /* `clip`, never `hidden`. overflow-x:hidden forces overflow-y to `auto`,
+     which makes html/body a scroll container and silently breaks every
+     `position: sticky` descendant — the hero logo and the card stacks all
+     stopped pinning and left their rails behind as dead space. `clip`
+     suppresses the horizontal overflow without creating that container. */
+  overflow-x: clip;
   background: var(--ink);
 }
 
@@ -74,7 +79,7 @@ body {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip; /* see the note on html — `hidden` here breaks sticky too */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -341,6 +346,200 @@ h1, h2, h3, h4 {
   transition: opacity 0.75s var(--ease-expo), transform 0.75s var(--ease-expo);
 }
 .reveal.is-in { opacity: 1; transform: none; }
+
+/* ═══ HERO RAIL ═══════════════════════════════════════════════════════════
+   The long scroll the pinned logo plays across. Shortened on small screens:
+   700vh of thumb-scrolling to get past the hero is punishing on a phone.
+   ═════════════════════════════════════════════════════════════════════════ */
+.hero-rail {
+  position: relative;
+  /* 190svh = a shade under one screen of actual scrolling once the 100svh pin
+     is subtracted, which is the whole break-and-rebuild arc. It was 700vh, six
+     screens of scrolling for one animation. Matches the pin's svh unit so no
+     sliver of dead rail can appear under the hero as it releases. */
+  height: 190svh;
+}
+
+.hero-caption {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(120px, 17vh, 190px);
+  z-index: 3;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.6vw, 1.9rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  text-shadow: 0 2px 24px rgba(5, 7, 13, 0.9);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.credit-name {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-top: 2px;
+}
+
+@media (max-width: 860px) {
+  .hero-rail { height: 150svh; }
+  .hero-scroll-cue { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No scene to play through, so the rail collapses to a normal hero */
+  .hero-rail { height: auto; }
+  .hero-rail > div { position: relative; }
+}
+
+/* ═══ STICKY CARD STACK ═══════════════════════════════════════════════════
+   Cards pile up instead of sitting as static boxes in a row: each one sticks
+   under the header while the next slides over it, and un-piles on the way
+   back up. Position-driven, so it is symmetric in both scroll directions.
+
+   `--i` is the card's index, set inline. The scale/offset falloff is applied
+   by StickyStack in JS, since it depends on how many cards are above it.
+   ═════════════════════════════════════════════════════════════════════════ */
+.stack {
+  position: relative;
+  height: var(--stack-rail, 152svh);
+}
+
+/* The pinned frame. Heading and deck are centred together as one composed
+   screen, with the whole budget kept under 100svh so nothing is ever cut off:
+   navbar clearance + heading + deck headroom + the tallest card. */
+.stack-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(18px, 2.6vh, 30px);
+  padding: clamp(76px, 10vh, 96px) 0 clamp(24px, 4vh, 44px);
+}
+
+.stack-header {
+  flex: 0 0 auto;
+  max-width: 660px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Every card shares one grid cell, so they genuinely overlap. The top padding
+   is headroom for the buried cards, which lift up behind the front one. */
+.stack-deck {
+  flex: 0 1 auto;
+  display: grid;
+  place-items: center;
+  padding-top: 78px;
+  min-height: 0;
+}
+
+.stack-item {
+  grid-area: 1 / 1;
+  width: min(var(--stack-max, 900px), 100%);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* Short viewports: the heading gives up its supporting line and the cards
+   tighten, rather than letting the front card overflow the pin. */
+@media (max-height: 860px) {
+  .stack-pin {
+    padding-top: clamp(64px, 8vh, 80px);
+    gap: 14px;
+  }
+  .stack-header h2 {
+    font-size: clamp(1.6rem, 3.4vw, 2.3rem) !important;
+    margin-top: 10px !important;
+  }
+  .stack-header p { display: none; }
+  .stack-deck { padding-top: 62px; }
+  .stack-card {
+    padding: 20px 26px;
+    gap: 12px;
+  }
+  .stack-card p { font-size: 0.9rem !important; line-height: 1.6 !important; }
+}
+
+/* Narrow viewports drop the pin — a deck needs room a phone hasn't got. */
+.stack[data-stacked='false'] {
+  height: auto;
+}
+.stack[data-stacked='false'] .stack-pin {
+  position: static;
+  height: auto;
+  padding: 0;
+  gap: 26px;
+}
+.stack[data-stacked='false'] .stack-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 0;
+}
+.stack[data-stacked='false'] .stack-item {
+  width: 100%;
+}
+
+/* The pile needs opaque cards — glass over glass turns to mud once three of
+   them overlap, and you stop being able to read the one on top. */
+.stack-item > .person-card,
+.stack-item > .stack-card {
+  background: linear-gradient(180deg, rgba(24, 32, 52, 0.99), rgba(13, 18, 31, 0.99));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.stack-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(26px, 3vw, 38px);
+  border-radius: var(--r-xl);
+  /* A brighter rim than the glass cards: it is the only thing separating one
+     card in the pile from the next, so it has to survive being dimmed. */
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 34px 80px -28px rgba(0, 0, 0, 0.95);
+}
+.stack-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent, var(--peri)), transparent);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack { height: auto; }
+  .stack-pin {
+    position: static;
+    height: auto;
+    padding: 0;
+    gap: 26px;
+  }
+  .stack-deck {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-top: 0;
+  }
+  .stack-item {
+    width: 100%;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
 
 /* ═══ SLIDE-IN DETAIL PANEL (winner-page pattern) ═════════════════════════ */
 .panel-scrim {
@@ -705,6 +904,85 @@ h1, h2, h3, h4 {
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--text-3);
+}
+
+/* ═══ WINNERS — FULL-BLEED CUBE FIELD ═════════════════════════════════════
+   The field owns the whole viewport. Title and team rail float on top of it
+   and clear out of the way when a team is picked, so the spinning cube and
+   its panel get the frame to themselves.
+   ═════════════════════════════════════════════════════════════════════════ */
+.winners-title {
+  left: clamp(20px, 5vw, 76px);
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: min(420px, 42vw);
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease-expo), transform 0.6s var(--ease-expo);
+}
+.winners-title[data-hidden='true'] {
+  opacity: 0;
+  transform: translateY(-50%) translateX(-26px);
+}
+
+.winners-rail {
+  position: fixed;
+  z-index: 2;
+  right: clamp(20px, 4vw, 44px);
+  bottom: clamp(64px, 9vh, 96px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(260px, 34vw);
+  transition: opacity 0.5s var(--ease-expo), transform 0.5s var(--ease-expo);
+}
+.winners-rail[data-hidden='true'] {
+  opacity: 0;
+  transform: translateX(26px);
+  pointer-events: none;
+}
+.winners-rail .legend-chip { padding: 10px 14px; gap: 11px; }
+.winners-rail .legend-title { font-size: 0.79rem; }
+
+.winners-footer {
+  position: fixed;
+  z-index: 2;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  justify-content: space-between;
+  padding: 0 clamp(20px, 5vw, 76px) clamp(18px, 2.6vw, 28px);
+  pointer-events: none;
+}
+.winners-footer a { pointer-events: auto; }
+
+/* Below the split the field can't carry a side-by-side layout: the title goes
+   to the top and the rail becomes a horizontal scroller under it. */
+@media (max-width: 900px) {
+  .winners-title {
+    top: clamp(88px, 13vh, 130px);
+    transform: none;
+    max-width: none;
+    right: clamp(20px, 5vw, 76px);
+  }
+  .winners-title[data-hidden='true'] {
+    transform: translateY(-20px);
+  }
+  .winners-title p { max-width: none; }
+
+  .winners-rail {
+    left: 0;
+    right: 0;
+    bottom: clamp(52px, 8vh, 76px);
+    width: auto;
+    flex-direction: row;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px clamp(20px, 5vw, 76px);
+    scrollbar-width: none;
+  }
+  .winners-rail::-webkit-scrollbar { display: none; }
+  .winners-rail .legend-chip { flex: 0 0 auto; }
 }
 
 /* ═══ KEYFRAMES ═══════════════════════════════════════════════════════════ */

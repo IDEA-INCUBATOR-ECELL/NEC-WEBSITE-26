@@ -52,9 +52,6 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <a href="/winners.html" className="nav-link">
-            Winners
-          </a>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -107,13 +104,6 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <a
-            href="/winners.html"
-            className="nav-link"
-            style={{ padding: '11px 6px', fontSize: '0.98rem' }}
-          >
-            Winners
-          </a>
         </div>
       )}
 

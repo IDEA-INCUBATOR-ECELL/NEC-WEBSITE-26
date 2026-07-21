@@ -12,6 +12,13 @@ dist
 dist-ssr
 *.local
 
+# Design references dropped in for this build, not part of the site.
+# Both carry their own .git (they would land as broken embedded repos) and
+# ideaclublogoeffect also carries node_modules plus the 31MB ungraded source
+# clip. The graded frames we actually ship live in public/sequence.
+/idea-heropage-v1/
+/ideaclublogoeffect/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

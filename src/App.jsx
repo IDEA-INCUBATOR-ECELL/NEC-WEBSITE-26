@@ -1,5 +1,5 @@
 import { useState, useCallback, Suspense } from 'react';
-import Preloader from './components/Preloader';
+import SequenceLoader from './components/SequenceLoader';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
@@ -22,7 +22,7 @@ function Site() {
 
       {!ready && (
         <Suspense fallback={null}>
-          <Preloader onComplete={handleComplete} />
+          <SequenceLoader onComplete={handleComplete} />
         </Suspense>
       )}
 

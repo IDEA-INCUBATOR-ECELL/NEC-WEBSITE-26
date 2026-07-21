@@ -1,5 +1,6 @@
 import { ABOUT_CARDS } from '../data/site';
 import { useReveal } from './useReveal';
+import StickyStack from './StickyStack';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    THE CHALLENGE
@@ -17,47 +18,40 @@ export default function AboutSection() {
       ref={revealRef}
       style={{
         position: 'relative',
-        padding: 'clamp(80px, 11vw, 150px) clamp(20px, 6vw, 80px)',
+        padding: '0 clamp(20px, 6vw, 80px)',
       }}
     >
       <div style={{ maxWidth: 1240, margin: '0 auto' }}>
-        {/* ── Header ── */}
-        <div style={{ maxWidth: 700, marginBottom: 'clamp(40px, 6vw, 68px)' }}>
-          <div className="eyebrow reveal" data-reveal-index="0">
-            The Challenge
-          </div>
+        {/* Heading is pinned with the deck so the frame stays full throughout */}
+        <StickyStack
+          header={
+            <>
+              <div className="eyebrow">The Challenge</div>
 
-          <h2
-            className="reveal"
-            data-reveal-index="1"
-            style={{ marginTop: 16, fontSize: 'clamp(2.1rem, 5.4vw, 3.7rem)', fontWeight: 600 }}
-          >
-            What <span className="gradient-text">NEC</span> actually is
-          </h2>
+              <h2
+                style={{ marginTop: 16, fontSize: 'clamp(2rem, 4.6vw, 3.2rem)', fontWeight: 600 }}
+              >
+                What <span className="gradient-text">NEC</span> actually is
+              </h2>
 
-          <p
-            className="reveal"
-            data-reveal-index="2"
-            style={{ marginTop: 22, fontSize: '1.02rem', color: 'var(--text-2)', lineHeight: 1.75 }}
-          >
-            Three things worth knowing before you scroll: the event, who we&rsquo;re sending,
-            and how MGIT and IIT Bombay are working together on it.
-          </p>
-        </div>
-
-        {/* ── Cards ── */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: 'clamp(18px, 2.4vw, 28px)',
-          }}
+              <p
+                style={{
+                  marginTop: 18,
+                  fontSize: '1rem',
+                  color: 'var(--text-2)',
+                  lineHeight: 1.7,
+                }}
+              >
+                Three things worth knowing before you scroll: the event, who we&rsquo;re
+                sending, and how MGIT and IIT Bombay are working together on it.
+              </p>
+            </>
+          }
         >
-          {ABOUT_CARDS.map((card, i) => (
+          {ABOUT_CARDS.map((card) => (
             <article
               key={card.id}
-              className="person-card reveal"
-              data-reveal-index={i}
+              className="stack-card"
               style={{ '--accent': card.accent }}
             >
               <div
@@ -110,7 +104,7 @@ export default function AboutSection() {
               </p>
             </article>
           ))}
-        </div>
+        </StickyStack>
       </div>
     </section>
   );
